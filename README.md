@@ -44,3 +44,10 @@ sequence such as a tuple or a string, the first swap raises
 return a new sequence without changing the function's contract, and
 silently copying would surprise callers who expect the original object
 to be modified.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
